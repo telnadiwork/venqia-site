@@ -343,12 +343,43 @@
   .backup-email a{border-bottom:1px solid var(--line)}
   .backup-email a:hover{color:var(--green);border-color:var(--green)}
 
-  footer{background:var(--ink);color:#A7B0A0;padding:56px 0 44px}
-  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:baseline}
-  .foot .wordmark{color:#fff;font-size:19px}
-  .foot p{max-width:700px;line-height:1.7}
-  .foot a{color:#fff;border-bottom:1px solid var(--ink-line)}
-  .foot .boundary{font-size:12.5px;color:#8D988D;max-width:900px;padding-top:14px;border-top:1px solid var(--ink-line)}
+  .site-footer{background:var(--ink);color:#A7B0A0;padding:64px 0 46px}
+  .site-footer .foot{display:grid;gap:34px}
+  @media(min-width:860px){.site-footer .foot{grid-template-columns:1.3fr .7fr;gap:56px;align-items:start}}
+  .site-footer .wordmark{color:#fff;font-size:19px}
+  .site-footer .brand-copy{max-width:620px}
+  .site-footer .brand-copy p{font-size:15px;line-height:1.7;color:#A7B0A0}
+  .site-footer .brand-copy p + p{margin-top:10px}
+  .site-footer .support{color:#C6CCBF}
+  .site-footer .foot-links{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:18px}
+  .site-footer .foot-links a{font-size:14px;line-height:1.6;color:#fff;border-bottom:1px solid var(--ink-line)}
+  .site-footer .foot-links a:hover{border-color:#fff}
+  .site-footer .partnerships .heading{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:#C6CCBF;
+    margin-bottom:14px;
+  }
+  .site-footer .partnerships a{
+    display:inline-block;
+    color:#fff;
+    font-size:15px;
+    line-height:1.7;
+    border-bottom:1px solid var(--ink-line);
+  }
+  .site-footer .partnerships a:hover{border-color:#fff}
+  .site-footer .foot-bottom{
+    margin-top:34px;
+    padding-top:22px;
+    border-top:1px solid var(--ink-line);
+    display:grid;
+    gap:14px;
+  }
+  @media(min-width:860px){.site-footer .foot-bottom{grid-template-columns:220px 1fr;gap:28px;align-items:start}}
+  .site-footer .foot-bottom p{font-size:12.8px;line-height:1.7;color:#8E968D}
+  .site-footer .foot-bottom .legal{max-width:900px}
 </style>
 </head>
 <body>
@@ -571,11 +602,28 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <span class="wordmark">Venqia</span>
-    <p>Nordic acquisition and qualification layer for trading, iGaming, loans and selected fintech verticals. <a href="index.html">Back to homepage</a></p>
-    <p class="boundary">Venqia is an acquisition and qualification layer. We do not operate as a broker, bank, investment adviser, asset manager or regulated financial services provider.</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand-copy">
+        <a class="wordmark" href="index.html">Venqia</a>
+        <p>Nordic client acquisition and qualification for financial-services partners.</p>
+        <p class="support">Built around partner economics.</p>
+        <nav class="foot-links" aria-label="Footer links">
+          <a href="index.html">Home</a>
+          <a href="trading-financial-markets.html">Trading &amp; financial markets</a>
+          <a href="mailto:partnerships@venqia.com">Contact</a>
+        </nav>
+      </div>
+      <div class="partnerships">
+        <div class="heading">Partnerships</div>
+        <a href="mailto:partnerships@venqia.com">partnerships@venqia.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Venqia Ltd. All rights reserved.</p>
+      <p class="legal">Venqia Ltd provides client acquisition, qualification and business-development support to financial-services partners. Venqia Ltd is not a broker, bank, investment adviser, asset manager, payment institution or regulated financial-services provider. It does not handle client funds or provide investment recommendations.</p>
+    </div>
   </div>
 </footer>
 
