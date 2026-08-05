@@ -96,7 +96,7 @@
   .btn-ghost{border-color:var(--line);color:var(--ink);background:#fff}
   .btn-ghost:hover{border-color:var(--green);color:var(--green)}
   section{padding:68px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:clamp(30px,4.5vw,52px);font-weight:760;line-height:1.07;letter-spacing:-0.03em}
+  h2{font-size:clamp(30px,4.5vw,52px);font-weight:760;line-height:1.07;letter-spacing:-0.03em;overflow-wrap:anywhere;word-break:break-word}
   .section-copy{max-width:820px;margin-top:16px}
   .list-grid{display:grid;gap:10px;margin-top:24px}
   @media (min-width:860px){.list-grid{grid-template-columns:1fr 1fr}}
@@ -143,6 +143,7 @@
   .consent-row input{margin-top:4px;flex:none}
   .consent-row label{font-size:14.5px;line-height:1.55;color:var(--ink)}
   .visually-hidden{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .visually-hidden label{display:block;width:1px;height:1px;overflow:hidden;white-space:normal}
   .visually-hidden input{width:1px;height:1px;min-width:0;min-height:0}
   .status{margin-top:12px;font-size:14px;color:var(--grey)}
   .status.error{color:#8A2F2F}
@@ -175,7 +176,6 @@
       <a href="/join/">Karriärhubb</a>
       <a href="/join/#vacancies">Lediga roller</a>
       <a href="/">Till Venqia</a>
-      <span class="lang-switcher" aria-hidden="true"><span>SV</span><span>|</span><span>EN</span></span>
     </nav>
   </div>
 </header>
@@ -190,7 +190,7 @@
       <ul class="hero-list">
         <li>Göteborg</li>
         <li>På plats under introduktionen</li>
-        <li>Mycket god svenska</li>
+        <li>Flytande svenska</li>
         <li>Operativ och analytisk roll</li>
         <li>Ersättningsmodell presenteras i rekryteringsprocessen</li>
       </ul>
@@ -227,7 +227,7 @@
         <article class="card">
           <h3>Primära kvaliteter</h3>
           <ul class="list-grid">
-            <li class="list-item">Mycket god svenska</li>
+            <li class="list-item">Flytande svenska</li>
             <li class="list-item">Strukturerat arbetssätt</li>
             <li class="list-item">Stark detaljorientering</li>
             <li class="list-item">Logisk problemlösning</li>
@@ -301,138 +301,10 @@
       <h2>Ansökningsformulär</h2>
       <p class="application-intro">Ansökan tar normalt 3-5 minuter. Läs rollen ovan innan du skickar in.</p>
 
-      <form id="crmSalesOperationsForm" class="form-wrap" novalidate>
-        <fieldset>
-          <legend>Grunduppgifter</legend>
-          <div class="form-grid">
-            <div class="field"><label for="firstName">Förnamn</label><input id="firstName" name="firstName" type="text" autocomplete="given-name" required aria-describedby="firstNameHelp"><p id="firstNameHelp" class="field-help">Obligatoriskt fält.</p></div>
-            <div class="field"><label for="lastName">Efternamn</label><input id="lastName" name="lastName" type="text" autocomplete="family-name" required aria-describedby="lastNameHelp"><p id="lastNameHelp" class="field-help">Obligatoriskt fält.</p></div>
-            <div class="field"><label for="email">E-post</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="emailHelp"><p id="emailHelp" class="field-help">Ange en giltig e-postadress.</p></div>
-            <div class="field"><label for="phone">Telefonnummer</label><input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phoneHelp"><p id="phoneHelp" class="field-help">Inkludera riktnummer vid behov.</p></div>
-            <div class="field"><label for="city">Ort</label><input id="city" name="city" type="text" autocomplete="address-level2" required aria-describedby="cityHelp"><p id="cityHelp" class="field-help">Obligatoriskt fält.</p></div>
-            <div class="field"><label for="startDate">När kan du börja?</label><input id="startDate" name="startDate" type="date" required aria-describedby="startDateHelp"><p id="startDateHelp" class="field-help">Välj tidigast möjliga startdatum.</p></div>
-          </div>
-        </fieldset>
-
-        <fieldset style="margin-top:16px;">
-          <legend>Roll och bakgrund</legend>
-          <div class="form-grid">
-            <div class="field">
-              <label for="workInGothenburg">Kan du arbeta på plats i Göteborg under introduktionen?</label>
-              <select id="workInGothenburg" name="workInGothenburg" required aria-describedby="workInGothenburgHelp">
-                <option value="">Välj</option>
-                <option value="Ja">Ja</option>
-                <option value="Nej">Nej</option>
-              </select>
-              <p id="workInGothenburgHelp" class="field-help">Obligatoriskt fält.</p>
-            </div>
-            <div class="field">
-              <label for="workAuthorization">Har du rätt att arbeta i Sverige?</label>
-              <select id="workAuthorization" name="workAuthorization" required aria-describedby="workAuthorizationHelp">
-                <option value="">Välj</option>
-                <option value="Ja">Ja</option>
-                <option value="Nej">Nej</option>
-              </select>
-              <p id="workAuthorizationHelp" class="field-help">Obligatoriskt fält.</p>
-            </div>
-            <div class="field">
-              <label for="swedishFluency">Talar du svenska obehindrat?</label>
-              <select id="swedishFluency" name="swedishFluency" required aria-describedby="swedishFluencyHelp">
-                <option value="">Välj</option>
-                <option value="Ja">Ja</option>
-                <option value="Nej">Nej</option>
-              </select>
-              <p id="swedishFluencyHelp" class="field-help">Obligatoriskt fält.</p>
-            </div>
-            <div class="field">
-              <label for="crmExperience">Hur mycket erfarenhet har du av CRM?</label>
-              <select id="crmExperience" name="crmExperience" required aria-describedby="crmExperienceHelp">
-                <option value="">Välj</option>
-                <option value="Ingen tydlig erfarenhet">Ingen tydlig erfarenhet</option>
-                <option value="Grundläggande">Grundläggande</option>
-                <option value="Praktisk">Praktisk</option>
-                <option value="Avancerad">Avancerad</option>
-              </select>
-              <p id="crmExperienceHelp" class="field-help">Obligatoriskt fält.</p>
-            </div>
-            <div class="field">
-              <label for="systemsExperience">Hur mycket erfarenhet har du av system och verktyg?</label>
-              <select id="systemsExperience" name="systemsExperience" required aria-describedby="systemsExperienceHelp">
-                <option value="">Välj</option>
-                <option value="Begränsad">Begränsad</option>
-                <option value="Praktisk">Praktisk</option>
-                <option value="Stark">Stark</option>
-                <option value="Mycket stark">Mycket stark</option>
-              </select>
-              <p id="systemsExperienceHelp" class="field-help">Obligatoriskt fält.</p>
-            </div>
-            <div class="field">
-              <label for="analyticalExperience">Hur stark är din analytiska erfarenhet?</label>
-              <select id="analyticalExperience" name="analyticalExperience" required aria-describedby="analyticalExperienceHelp">
-                <option value="">Välj</option>
-                <option value="Begränsad">Begränsad</option>
-                <option value="Praktisk">Praktisk</option>
-                <option value="Stark">Stark</option>
-              </select>
-              <p id="analyticalExperienceHelp" class="field-help">Obligatoriskt fält.</p>
-            </div>
-            <div class="field">
-              <label for="compensationOpenness">Är du öppen för en roll där ersättningen kan innehålla en prestationsbaserad komponent?</label>
-              <select id="compensationOpenness" name="compensationOpenness" required aria-describedby="compensationOpennessHelp">
-                <option value="">Välj</option>
-                <option value="Ja">Ja</option>
-                <option value="Vill veta mer">Vill veta mer</option>
-                <option value="Nej">Nej</option>
-              </select>
-              <p id="compensationOpennessHelp" class="field-help">Obligatoriskt fält.</p>
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset style="margin-top:16px;">
-          <legend>Arbetsprov</legend>
-          <div class="form-grid">
-            <div class="field field-full"><label for="portfolioUrl">Portfolio eller arbetsprov (valfritt)</label><input id="portfolioUrl" name="portfolioUrl" type="url" inputmode="url" placeholder="https://..." aria-describedby="portfolioHelp"><p id="portfolioHelp" class="field-help">Valfritt fält.</p></div>
-            <div class="field field-full"><label for="automationExample">Beskriv ett exempel på automation, workflow eller process du skulle förbättra</label><textarea id="automationExample" name="automationExample" maxlength="1200" aria-describedby="automationExampleHelp"></textarea><p id="automationExampleHelp" class="field-help">Valfritt fält. Skriv gärna kort vad du skulle ändra och varför.</p></div>
-            <div class="field field-full"><label for="motivation">Varför tror du att du skulle passa i rollen?</label><textarea id="motivation" name="motivation" maxlength="1200" required aria-describedby="motivationHelp"></textarea><p id="motivationHelp" class="field-help">Rekommenderat max 1200 tecken.</p></div>
-          </div>
-        </fieldset>
-
-        <fieldset style="margin-top:16px;">
-          <legend>Valfria uppgifter</legend>
-          <div class="form-grid">
-            <div class="field field-full"><label for="linkedinUrl">LinkedIn-profil</label><input id="linkedinUrl" name="linkedinUrl" type="url" inputmode="url" placeholder="https://..." aria-describedby="linkedinHelp"><p id="linkedinHelp" class="field-help">Valfritt fält.</p></div>
-            <div class="field"><label for="financeExperience">Har du erfarenhet från finans eller fintech?</label><select id="financeExperience" name="financeExperience" aria-describedby="financeExperienceHelp"><option value="">Välj</option><option value="Ja">Ja</option><option value="Nej">Nej</option></select><p id="financeExperienceHelp" class="field-help">Valfritt fält.</p></div>
-          </div>
-        </fieldset>
-
-        <p class="subtle-note">Du kan bli ombedd att skicka CV senare i processen.</p>
-
-        <div class="consent-row">
-          <input id="gdprConsent" name="gdprConsent" type="checkbox" required aria-describedby="consentHelp">
-          <label for="gdprConsent">Jag samtycker till att Venqia behandlar mina uppgifter för att administrera och bedöma min ansökan enligt informationen nedan.</label>
-        </div>
-        <p id="consentHelp" class="field-help">Samtycke är obligatoriskt för att skicka ansökan.</p>
-
-        <div class="visually-hidden" aria-hidden="true">
-          <label for="websiteField">Lämna detta fält tomt</label>
-          <input id="websiteField" name="websiteField" type="text" tabindex="-1" autocomplete="off">
-        </div>
-
-        <input type="hidden" id="source" name="source" value="">
-        <input type="hidden" id="utm_source" name="utm_source" value="">
-        <input type="hidden" id="utm_medium" name="utm_medium" value="">
-        <input type="hidden" id="utm_campaign" name="utm_campaign" value="">
-        <input type="hidden" id="utm_content" name="utm_content" value="">
-        <input type="hidden" id="pageUrl" name="pageUrl" value="">
-        <input type="hidden" id="referrer" name="referrer" value="">
-        <input type="hidden" id="submittedAt" name="submittedAt" value="">
-        <input type="hidden" id="formType" name="formType" value="venqia_crm_sales_operations_application">
-
-        <div class="submit-row"><button id="submitButton" class="submit-btn" type="submit">Skicka ansökan</button></div>
-        <p id="formStatus" class="status" aria-live="polite"></p>
-        <div id="successPanel" class="success-panel" aria-live="polite" aria-hidden="true"><h3>Tack. Din ansökan är mottagen.</h3><p>Venqia granskar ansökan och kontaktar kandidater som går vidare. Du behöver inte skicka samma ansökan igen.</p></div>
-      </form>
+      <div class="form-wrap">
+        <iframe data-tally-src="https://tally.so/embed/jar0K6?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="3040" frameborder="0" marginheight="0" marginwidth="0" title="Ansökan – CRM & Sales Operations Specialist"></iframe>
+      </div>
+      <script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
     </div>
   </section>
 
@@ -470,7 +342,7 @@
 
 <script>
 (function(){
-  const RECRUITMENT_WEBHOOK_URL = "REPLACE_WITH_GHL_RECRUITMENT_WEBHOOK";
+  const RECRUITMENT_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/4FNoL5qzSOQJXLKpQqij/webhook-trigger/undefined";
   const FORM_VERSION = "join-crm-ops-v1";
   const CANDIDATE_ROLE = "CRM & Sales Operations Specialist";
 
